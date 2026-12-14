@@ -1,0 +1,17 @@
+[
+  {
+    "task": "Write a Python function named `list_untagged_ec2_instances` that takes a boto3 EC2 client and a required tag key (string), and returns a list of instance IDs for all instances (across all reservations, handling pagination) that do not have that tag key.",
+    "format": "python",
+    "solution_criteria": "Uses the describe_instances paginator or handles NextToken correctly. Iterates through Reservations and Instances. Treats a missing Tags field as untagged. Compares tag keys, not values. Returns a list of InstanceId strings. Is a single function with no unnecessary code."
+  },
+  {
+    "task": "Create an IAM policy JSON document that grants read-only access (s3:GetObject and s3:ListBucket) to a bucket named 'analytics-reports' and only to objects under the prefix 'public/'. Access to anything else in the bucket must not be allowed.",
+    "format": "json",
+    "solution_criteria": "Valid JSON with Version '2012-10-17' and a Statement array. s3:ListBucket is applied to the bucket ARN arn:aws:s3:::analytics-reports with a Condition using StringLike on s3:prefix for 'public/*'. s3:GetObject is applied to arn:aws:s3:::analytics-reports/public/*. Effect is Allow. No wildcard actions or resources beyond the specified prefix. Contains no extra statements."
+  },
+  {
+    "task": "Write a regular expression that matches a valid AWS S3 bucket ARN or S3 object ARN (e.g., 'arn:aws:s3:::my-bucket' or 'arn:aws:s3:::my-bucket/path/to/object.txt') and captures the bucket name in a group. Bucket names are 3-63 characters, lowercase letters, numbers, dots, and hyphens, and must start and end with a letter or number.",
+    "format": "regex",
+    "solution_criteria": "Anchors the pattern with ^ and $. Matches the literal prefix 'arn:aws:s3:::'. Captures the bucket name in a group with the pattern [a-z0-9][a-z0-9.-]{1,61}[a-z0-9]. Allows an optional '/' followed by any object key characters. Matches the example ARNs and rejects names with uppercase letters, names shorter than 3 characters, or names starting or ending with a hyphen or dot."
+  }
+]
