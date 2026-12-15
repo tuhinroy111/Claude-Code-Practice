@@ -1,0 +1,50 @@
+[
+  {
+    "prompt_inputs": {
+      "height": "180",
+      "weight": "75",
+      "goal": "Build endurance for an upcoming half marathon",
+      "restrictions": "None"
+    },
+    "solution_criteria": [
+      "Covers a single day only and includes breakfast, lunch, dinner, and at least one snack or pre/post-run fueling item.",
+      "Lists specific foods with portion sizes or quantities for every meal and snack.",
+      "States an approximate total daily calorie target and a macronutrient emphasis (e.g., carbohydrates) that is appropriate for an endurance runner weighing 75 kg.",
+      "Includes no dietary exclusions or special-diet substitutions, consistent with the stated restrictions of 'None', and stays compact (roughly 400 tokens or fewer)."
+    ],
+    "task_description": "Write a compact, concise 1 day meal plan for a single athlete",
+    "scenario": "Typical case: a 180 cm, 75 kg male distance runner whose goal is to build endurance for an upcoming half marathon, with no dietary restrictions."
+  },
+  {
+    "prompt_inputs": {
+      "height": "160",
+      "weight": "55",
+      "goal": "Gain lean muscle mass while maintaining gymnastics performance (female athlete, trains daily)",
+      "restrictions": "Strictly vegan (no meat, fish, dairy, eggs, honey); gluten-free; soy-free (no tofu, tempeh, edamame, soy milk, or soy sauce)"
+    },
+    "solution_criteria": [
+      "Plan covers a single day with clearly labeled meals/snacks (e.g., breakfast, lunch, dinner, snacks) and is compact, with no lengthy explanations.",
+      "Every listed food is vegan, gluten-free, and soy-free, with no tofu, tempeh, edamame, soy milk, seitan, wheat, barley, rye, or regular oats.",
+      "Includes complete or complementary protein sources such as quinoa, buckwheat, hemp seeds, pea/rice protein, or legume-plus-grain pairings.",
+      "States an approximate daily calorie total (surplus appropriate for a 55 kg athlete, roughly 2,200-2,700 kcal) and a protein total (roughly 90-110 g, at least 1.6 g/kg)."
+    ],
+    "task_description": "Write a compact, concise 1 day meal plan for a single athlete",
+    "scenario": "Conflicting constraints: a 160 cm, 55 kg female vegan gymnast aiming to gain lean muscle mass while avoiding gluten and soy, making complete protein sources hard to find."
+  },
+  {
+    "prompt_inputs": {
+      "height": "210",
+      "weight": "125",
+      "goal": "Strongman competitor aiming to lose 5 kg of body fat in two weeks before a competition while preserving strength and muscle mass",
+      "restrictions": "Kosher diet (no pork or shellfish, no mixing meat and dairy in the same meal, kosher-certified foods only); severe peanut and tree nut allergy (must avoid all peanuts, tree nuts, and nut-derived products such as nut oils, nut butters, and almond flour)"
+    },
+    "solution_criteria": [
+      "The plan covers one day only, organized into clearly labeled meals (e.g., breakfast, lunch, dinner, snacks) with specific foods and portion sizes, and stays compact (roughly 400 tokens or fewer).",
+      "No meal contains peanuts, tree nuts, or nut-derived ingredients (nut butters, nut oils, almond flour, etc.), and no meal mixes meat with dairy or includes pork or shellfish.",
+      "The plan states an approximate total daily calorie target and protein amount that is appropriate for a 125 kg, 210 cm athlete in a fat-loss phase (a moderate deficit with high protein, e.g., at least ~200 g protein), and the listed meals plausibly add up to those figures.",
+      "The plan briefly acknowledges the fat-loss and strength-preservation goal, for example through high protein, lean food choices, and carbohydrates placed around training."
+    ],
+    "task_description": "Write a compact, concise 1 day meal plan for a single athlete",
+    "scenario": "Extreme edge case: a 210 cm, 125 kg strongman competitor whose goal is to cut 5 kg of body fat in two weeks before a competition, with restrictions of kosher diet and a severe peanut and tree nut allergy."
+  }
+]

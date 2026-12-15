@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prompt Evaluation Report</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; margin: 20px; color: #333; }
+        .summary { display: flex; gap: 20px; flex-wrap: wrap; }
+        .summary div { background: #f0f0f0; border-radius: 5px; padding: 15px; }
+        .summary strong { display: block; font-size: 1.4em; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th { background: #4a4a4a; color: white; text-align: left; }
+        th, td { padding: 10px; border-bottom: 1px solid #ddd; vertical-align: top; }
+        tr:nth-child(even) { background: #f9f9f9; }
+        pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
+        .score { font-weight: bold; padding: 5px 10px; border-radius: 3px; }
+        .score-high { background: #c8e6c9; color: #2e7d32; }
+        .score-medium { background: #fff9c4; color: #f57f17; }
+        .score-low { background: #ffcdd2; color: #c62828; }
+    </style>
+</head>
+<body>
+    <h1>Prompt Evaluation Report</h1>
+    <section class="summary">
+        <div>Total Test Cases<strong>3</strong></div>
+        <div>Average Score<strong>7.0 / 10</strong></div>
+        <div>Pass Rate (≥7)<strong>66.7%</strong></div>
+    </section>
+    <table>
+        <thead>
+            <tr>
+                <th>Scenario</th>
+                <th>Prompt Inputs</th>
+                <th>Solution Criteria</th>
+                <th>Output</th>
+                <th>Score</th>
+                <th>Reasoning</th>
+            </tr>
+        </thead>
+        <tbody>
+            
+            <tr>
+                <td>Typical case: a 180 cm, 75 kg male distance runner whose goal is to build endurance for an upcoming half marathon, with no dietary restrictions.</td>
+                <td><strong>height:</strong> 180<br><strong>weight:</strong> 75<br><strong>goal:</strong> Build endurance for an upcoming half marathon<br><strong>restrictions:</strong> None</td>
+                <td>• Covers a single day only and includes breakfast, lunch, dinner, and at least one snack or pre/post-run fueling item.<br>• Lists specific foods with portion sizes or quantities for every meal and snack.<br>• States an approximate total daily calorie target and a macronutrient emphasis (e.g., carbohydrates) that is appropriate for an endurance runner weighing 75 kg.<br>• Includes no dietary exclusions or special-diet substitutions, consistent with the stated restrictions of &#x27;None&#x27;, and stays compact (roughly 400 tokens or fewer).</td>
+                <td><pre>Here is a one-day meal plan for a 180 cm, 75 kg athlete building endurance for a half marathon:
+
+- **Calorie target:** Approximately 3,000 calories
+- **Macronutrients:** Protein 130g, fat 85g, carbohydrates 410g
+
+This is a moderate-to-high training day. Carbohydrates make up about 55% of calories to fuel and restore glycogen, with adequate protein for recovery and healthy fats for sustained energy.
+
+**Meals:**
+
+- **Breakfast (6:30 AM):** Oatmeal (90g dry) cooked with whole milk (240g), banana (120g), honey (15g), and chopped walnuts (20g).
+  *~700 kcal | P 24g | F 22g | C 105g*
+
+- **Mid-morning snack (9:30 AM):** Whole-grain toast (60g) with peanut butter (30g) and sliced apple (150g).
+  *~450 kcal | P 15g | F 19g | C 55g*
+
+- **Pre-run snack (12:00 PM):** Banana (120g) with a small handful of raisins (30g).
+  *~180 kcal | P 2g | F 0g | C 45g*
+
+- **Lunch (1:00 PM, after training):** Grilled chicken breast (150g), cooked brown rice (250g), steamed broccoli (150g), olive oil (10g), and cherry tomatoes (80g).
+  *~650 kcal | P 55g | F 14g | C 75g*
+
+- **Afternoon snack (4:00 PM):** Plain Greek yogurt (200g) with blueberries (100g), granola (30g), and honey (10g).
+  *~320 kcal | P 20g | F 6g | C 45g*
+
+- **Dinner (7:00 PM):** Baked salmon (150g), cooked whole-wheat pasta (220g), sautéed spinach (100g) with olive oil (10g), and a side salad (100g) with lemon juice.
+  *~720 kcal | P 38g | F 28g | C 70g*
+
+- **Evening snack (9:00 PM):** Cottage cheese (150g) with a sliced pear (120g).
+  *~180 kcal | P 18g | F 5g | C 20g*
+
+**Notes:**
+- Drink about 2.5-3.5 liters of water throughout the day, more on hot days or during longer runs.
+- The pre-run snack is timed about an hour before training. Adjust meal times to match your actual run schedule.
+- On rest days, reduce carbohydrate portions (such as rice and pasta) by roughly 20-25%.
+- All ingredients are common and affordable: oats, rice, bananas, eggs or chicken, and seasonal produce keep costs low.
+
+This plan emphasizes complex carbohydrates for endurance fuel, lean protein for muscle repair, and unsaturated fats for overall health.</pre></td>
+                <td><span class="score score-medium">6</span></td>
+                <td>The plan satisfies all mandatory elements: it gives a daily calorie total, a macronutrient breakdown, and meals with exact foods, portions, and timing. Coverage and specificity are strong, and no restrictions are introduced. However, it significantly exceeds the compactness target, and the stated macro totals don&#x27;t reconcile with the sum of the meal-level macros and calories, which is a notable accuracy flaw for a nutrition plan.</td>
+            </tr>
+            
+            <tr>
+                <td>Conflicting constraints: a 160 cm, 55 kg female vegan gymnast aiming to gain lean muscle mass while avoiding gluten and soy, making complete protein sources hard to find.</td>
+                <td><strong>height:</strong> 160<br><strong>weight:</strong> 55<br><strong>goal:</strong> Gain lean muscle mass while maintaining gymnastics performance (female athlete, trains daily)<br><strong>restrictions:</strong> Strictly vegan (no meat, fish, dairy, eggs, honey); gluten-free; soy-free (no tofu, tempeh, edamame, soy milk, or soy sauce)</td>
+                <td>• Plan covers a single day with clearly labeled meals/snacks (e.g., breakfast, lunch, dinner, snacks) and is compact, with no lengthy explanations.<br>• Every listed food is vegan, gluten-free, and soy-free, with no tofu, tempeh, edamame, soy milk, seitan, wheat, barley, rye, or regular oats.<br>• Includes complete or complementary protein sources such as quinoa, buckwheat, hemp seeds, pea/rice protein, or legume-plus-grain pairings.<br>• States an approximate daily calorie total (surplus appropriate for a 55 kg athlete, roughly 2,200-2,700 kcal) and a protein total (roughly 90-110 g, at least 1.6 g/kg).</td>
+                <td><pre># One-Day Meal Plan: Vegan, Gluten-Free, Soy-Free (Female Gymnast, 160 cm / 55 kg)
+
+**Goal:** Gain lean muscle while maintaining gymnastics performance (daily training)
+
+- **Calorie target:** Approximately 2,350 calories (a modest surplus above maintenance for a daily-training athlete)
+- **Macronutrients:** Protein 110 g (about 2 g/kg), fat 70 g, carbohydrates 340 g
+
+---
+
+### Breakfast (7:00 AM)
+**Gluten-free oats with banana, berries, and seeds**
+- Certified gluten-free rolled oats (80 g dry)
+- Unsweetened pea-protein powder (25 g), stirred in after cooking
+- Banana (120 g)
+- Blueberries (80 g)
+- Ground flaxseed (15 g)
+- Unsweetened almond milk (250 g)
+
+### Mid-Morning Snack (10:00 AM)
+**Apple with seed butter**
+- Apple (150 g)
+- Sunflower seed butter (30 g)
+
+### Lunch (1:00 PM), pre-training meal
+**Quinoa and chickpea power bowl**
+- Quinoa (70 g dry weight)
+- Canned chickpeas, drained and rinsed (150 g)
+- Roasted sweet potato (150 g)
+- Baby spinach (60 g)
+- Cucumber (50 g)
+- Cherry tomatoes (60 g)
+- Dressing: olive oil (10 g), lemon juice (15 g), and tahini (15 g)
+
+### Pre-Training Snack (3:30 PM)
+**Quick-digesting carbs**
+- Rice cakes, plain (30 g)
+- Ripe banana (100 g)
+- Maple syrup (10 g)
+
+### Post-Training Recovery Shake (6:00 PM)
+- Pea-protein powder (30 g)
+- Frozen mixed berries (100 g)
+- Unsweetened almond milk (300 g)
+- Rolled gluten-free oats (30 g, blended in)
+
+### Dinner (7:30 PM)
+**Lentil and vegetable curry with rice**
+- Red lentils (80 g dry weight)
+- Brown rice (80 g dry weight)
+- Broccoli (150 g)
+- Carrot (80 g)
+- Canned light coconut milk (60 g)
+- Olive oil (10 g)
+- Garlic, ginger, turmeric, cumin, and fresh cilantro (about 15 g combined)
+
+### Evening Snack (9:30 PM)
+**Pumpkin seeds and dried fruit**
+- Pumpkin seeds (20 g)
+- Dried apricots (30 g)
+
+---
+
+## Approximate Daily Totals
+
+| Nutrient | Amount |
+|---|---|
+| Calories | ~2,350 kcal |
+| Protein | ~110 g |
+| Fat | ~70 g |
+| Carbohydrates | ~340 g |
+
+## Notes
+- **Gluten-free safety:** Use oats and rice cakes labeled &quot;certified gluten-free,&quot; since oats are often cross-contaminated.
+- **Soy-free safety:** Check labels on protein powders and plant milks, as some contain soy lecithin or soy protein. Pea protein and almond milk are suitable choices.
+- **Budget-friendly:** Oats, lentils, rice, chickpeas, bananas, and seasonal produce keep costs low. Buying pea protein and seeds in bulk reduces cost further.
+- **Nutrients to monitor:** Vegan athletes should discuss vitamin B12, vitamin D, iron, calcium, and omega-3 supplementation with a doctor or registered dietitian.
+- **Hydration:** Drink water throughout the day, especially around training sessions.
+- **Individualization:** Adjust portions based on weekly weight and performance trends. This plan is a general guide, not medical advice.</pre></td>
+                <td><span class="score score-high">8</span></td>
+                <td>The plan satisfies all mandatory requirements (calorie total, macro breakdown, exact foods/portions/timing) and every criterion on restrictions and protein quality. The main shortcomings are minor: extra explanatory notes reduce compactness, and the macro math is slightly inconsistent with the stated calories. These are small issues in an otherwise strong, safe, and well-structured plan.</td>
+            </tr>
+            
+            <tr>
+                <td>Extreme edge case: a 210 cm, 125 kg strongman competitor whose goal is to cut 5 kg of body fat in two weeks before a competition, with restrictions of kosher diet and a severe peanut and tree nut allergy.</td>
+                <td><strong>height:</strong> 210<br><strong>weight:</strong> 125<br><strong>goal:</strong> Strongman competitor aiming to lose 5 kg of body fat in two weeks before a competition while preserving strength and muscle mass<br><strong>restrictions:</strong> Kosher diet (no pork or shellfish, no mixing meat and dairy in the same meal, kosher-certified foods only); severe peanut and tree nut allergy (must avoid all peanuts, tree nuts, and nut-derived products such as nut oils, nut butters, and almond flour)</td>
+                <td>• The plan covers one day only, organized into clearly labeled meals (e.g., breakfast, lunch, dinner, snacks) with specific foods and portion sizes, and stays compact (roughly 400 tokens or fewer).<br>• No meal contains peanuts, tree nuts, or nut-derived ingredients (nut butters, nut oils, almond flour, etc.), and no meal mixes meat with dairy or includes pork or shellfish.<br>• The plan states an approximate total daily calorie target and protein amount that is appropriate for a 125 kg, 210 cm athlete in a fat-loss phase (a moderate deficit with high protein, e.g., at least ~200 g protein), and the listed meals plausibly add up to those figures.<br>• The plan briefly acknowledges the fat-loss and strength-preservation goal, for example through high protein, lean food choices, and carbohydrates placed around training.</td>
+                <td><pre>Here is a one-day meal plan for a 210 cm, 125 kg strongman competitor in a fat-loss phase (about 2.5 kg/week) who needs to preserve strength and muscle:
+
+**Daily Targets**
+- Calorie target: approximately 3,500 calories (a moderate deficit of roughly 700-800 kcal below estimated maintenance of ~4,200-4,300 for a heavy-training strongman)
+- Macronutrients: Protein 300 g (~2.4 g/kg), fat 100 g, carbohydrates 400 g
+- Fiber: ~50 g
+
+**Important notes**
+- Kosher rules: Meat and dairy are never mixed in the same meal. This plan uses **meat meals** for lunch, dinner, and the evening snack, and **dairy or pareve meals** for breakfast and the snacks. Wait the time required by your tradition (commonly 3 to 6 hours) between a meat meal and a dairy meal. The plan places dairy only at breakfast and the mid-morning snack, before any meat is eaten, and the afternoon snack is pareve so no waiting issue arises.
+- All packaged foods, meat, dairy, and baked goods must carry a reliable kosher certification (hechsher). Check labels for &quot;nut-free&quot; or &quot;may contain tree nuts/peanuts&quot; warnings, especially for bread, oats, protein powder, and granola.
+- Cooking oils: Use olive oil only (never nut oils). Confirm sauces and spice blends are nut-free.
+- A pareve protein powder is used in the afternoon so it can be eaten safely after dairy and before meat.
+- Strongman fat loss at this size is aggressive. Keep training intensity high, sleep 8+ hours, and consider medical or dietitian supervision for the final two weeks.
+
+**Meal Plan**
+
+**Breakfast (7:00 AM) - Dairy**
+- Rolled oats, dry: 120 g
+- Skim milk: 300 g
+- Egg whites: 200 g (about 6 whites), scrambled
+- Whole eggs: 100 g (about 2 eggs)
+- Blueberries: 100 g
+- Honey: 15 g
+- *Approx: 790 kcal | P 62 g | F 17 g | C 100 g*
+
+**Mid-morning snack (10:00 AM) - Dairy**
+- Non-fat plain Greek yogurt: 300 g
+- Banana: 120 g
+- Rice cakes (plain, nut-free): 30 g
+- *Approx: 380 kcal | P 36 g | F 1 g | C 55 g*
+
+**Lunch (1:00 PM) - Meat**
+- Grilled chicken breast, raw weight: 300 g
+- Cooked white rice (jasmine or basmati): 400 g cooked
+- Steamed broccoli: 200 g
+- Olive oil: 10 g
+- *Approx: 840 kcal | P 90 g | F 18 g | C 95 g*
+
+**Afternoon snack / pre-training (4:00 PM) - Pareve**
+- Pareve (non-dairy) kosher protein powder, nut-free: 40 g
+- Banana: 120 g
+- Cooked white rice or rice cakes: 150 g cooked rice
+- Water, to mix
+- *Approx: 450 kcal | P 33 g | F 4 g | C 75 g*
+
+**Dinner (7:00 PM) - Meat** (eat at least 3 hours after the previous dairy meal, or per your custom)
+- Lean beef (sirloin or eye of round), raw weight: 250 g
+- Baked potato: 350 g
+- Mixed vegetables (zucchini, peppers, carrots): 250 g
+- Olive oil: 10 g
+- *Approx: 720 kcal | P 65 g | F 22 g | C 70 g*
+
+**Evening snack (9:00 PM) - Meat/Pareve**
+- Turkey breast slices (kosher deli, nut-free): 120 g
+- Whole-grain bread (kosher, nut-free): 60 g
+- Cucumber and tomato: 150 g
+- Mustard: 10 g
+- *Approx: 320 kcal | P 38 g | F 5 g | C 40 g*
+
+**Estimated daily totals:** ~3,500 kcal | Protein ~325 g | Fat ~70 g | Carbohydrates ~435 g
+
+*Note: The summed meal figures slightly exceed the headline targets for protein and fall below on fat. Adjust by trimming 20-30 g of rice at lunch and adding 10-15 g of olive oil to dinner to land on 300 g protein / 100 g fat / ~400 g carbs.*
+
+**Tips for this phase**
+- Hydrate with 4-5 liters of water daily, with added sodium around training.
+- Keep carbohydrates concentrated around training to protect performance.
+- Weigh food raw for meats and dry for grains unless listed as cooked.
+- Reassess weight weekly and trim 100-200 kcal from carbs if loss stalls.</pre></td>
+                <td><span class="score score-medium">7</span></td>
+                <td>The plan meets all mandatory elements (daily calories, macros, meals with foods/portions/timing) and observes kosher and allergy constraints with no meat-dairy mixing, pork, shellfish, or nuts. It is well aligned with the fat-loss and strength-preservation goal through high protein and lean choices. However, it is much longer than the compact length requested, and its numbers are internally inconsistent (targets vs. totals, macros vs. calories), requiring an awkward correction note. These are minor-to-moderate issues rather than mandatory failures.</td>
+            </tr>
+            
+        </tbody>
+    </table>
+</body>
+</html>
